@@ -1,29 +1,40 @@
-**Oficina de Machine Learning com Python**
+# 🎨 Oficina de Machine Learning com Python — ML Paint
 
-Sobre o projeto
+Aplicativo desktop desenvolvido durante uma oficina introdutória de Machine Learning no evento **WECTI**. Você desenha formas na tela, ensina o programa com exemplos rotulados e depois testa: o modelo tenta adivinhar o que você desenhou.
 
-Este repositório reúne o código desenvolvido durante uma oficina introdutória de Machine Learning, realizada no evento WECTI.
+## 🧠 Como funciona
 
-A atividade teve como objetivo proporcionar um primeiro contato com conceitos de Inteligência Artificial e Aprendizado de Máquina, utilizando a linguagem Python.
+1. Clique em **Ensinar IA** e informe o nome da forma (por exemplo, "círculo").
+2. Desenhe a forma na área de desenho e clique em **Enviar teste** para registrar o exemplo (até 5 exemplos por forma).
+3. Repita com outras formas para o modelo aprender a diferenciá-las.
+4. Clique em **Testar**, desenhe uma forma e clique em **Enviar desenho** para ver a previsão do modelo.
 
-Tecnologias utilizadas
+O programa extrai características de cada desenho (largura, altura, proporção e número de pontos) e usa o algoritmo **KNN (K-Nearest Neighbors)** para classificar novos desenhos.
 
-* Python: linguagem utilizada no desenvolvimento da atividade.
-* Machine Learning: conceitos introdutórios de aprendizado de máquina.
-* Inteligência Artificial: área de estudo relacionada ao desenvolvimento da oficina.
+## 🛠️ Tecnologias utilizadas
 
-Arquivos do projeto
+- **Python** — linguagem do projeto
+- **Tkinter** — interface gráfica (janela, canvas de desenho e botões)
+- **scikit-learn** — modelo de Machine Learning (`KNeighborsClassifier`)
 
-* machine_learning.py — código desenvolvido durante a oficina.
+## ▶️ Como rodar
 
-Objetivo acadêmico
+Pré-requisito: Python 3 instalado, com Tkinter (já vem incluído na maioria das instalações do Python).
 
-Esta atividade representa uma oportunidade de ampliar meus conhecimentos em tecnologia, explorar aplicações de Inteligência Artificial e conhecer conceitos de Machine Learning na prática.
+```bash
+pip install -r requirements.txt
+python machine_learning.py
+```
 
-Como estudante de Análise e Desenvolvimento de Sistemas (ADS), considero essa experiência parte importante da minha evolução e do meu aprendizado em programação.
+## 📚 Aprendizados
 
-Autor
+- Conceitos introdutórios de Inteligência Artificial e Aprendizado de Máquina
+- Extração de características a partir de dados brutos (os pontos do desenho)
+- Treinamento e uso de um classificador KNN
+- Construção de interface gráfica com Tkinter
 
-Gabriel Roberto
+## 👨‍💻 Autor
 
-Estudante de Análise e Desenvolvimento de Sistemas.
+**Gabriel Roberto** — estudante de Análise e Desenvolvimento de Sistemas (ADS)
+
+🔗 GitHub: [@gabrielrobertodev](https://github.com/gabrielrobertodev)

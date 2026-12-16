@@ -1,7 +1,6 @@
 import tkinter as tk
 from tkinter import simpledialog, messagebox
 import time
-import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
 
 class PaintGame:
@@ -92,7 +91,7 @@ class PaintGame:
             self.example_count[self.current_label] = count + 1
 
             # Treina modelo
-            self.model = KNeighborsClassifier(n_neighbors=3)
+            self.model = KNeighborsClassifier(n_neighbors=min(3, len(self.X)))
             self.model.fit(self.X, self.y)
 
             messagebox.showinfo("Treino",
@@ -125,7 +124,7 @@ class PaintGame:
     def send_draw(self):
         if self.test_points:
             if not self.model:
-                messagebox.showinfo("Resultado", "Que isso que você fez mds?")
+                messagebox.showinfo("Resultado", "Ensine pelo menos uma forma antes de testar.")
                 return
             features = self.extract_features(self.test_points)
             prediction = self.model.predict([features])[0]
@@ -158,7 +157,7 @@ class PaintGame:
         elif self.mode == "test":
             self.test_points.append((x, y))
 
-# Executar
-root = tk.Tk()
-game = PaintGame(root)
-root.mainloop()
+if __name__ == "__main__":
+    root = tk.Tk()
+    game = PaintGame(root)
+    root.mainloop()
